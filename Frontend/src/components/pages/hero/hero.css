@@ -1,0 +1,897 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #f8fafc; /* Premium off-white */
+  --neon-blue: #2563eb; /* iOS Blue */
+  --neon-purple: #7c3aed; /* Premium Purple */
+  --neon-blue-glow: rgba(37, 99, 235, 0.15);
+  --neon-purple-glow: rgba(124, 58, 237, 0.15);
+  --card-bg: rgba(255, 255, 255, 0.75);
+  --card-border: rgba(0, 0, 0, 0.08);
+  --card-border-hover: rgba(37, 99, 235, 0.3);
+  --text-primary: #0f172a; /* Slate 900 for high visibility */
+  --text-secondary: #475569; /* Slate 600 */
+  --text-muted: #64748b; /* Slate 500 */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Page Layout */
+.devdna-page {
+  font-family: var(--font-body);
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-color);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Background Aesthetics */
+.background-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aurora-gradient-1 {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+  filter: blur(100px);
+  animation: aurora-float 20s ease-in-out infinite alternate;
+}
+
+.aurora-gradient-2 {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.04) 0%, transparent 70%);
+  filter: blur(100px);
+  animation: aurora-float 25s ease-in-out infinite alternate-reverse;
+}
+
+.grid-background {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  mask-image: radial-gradient(circle, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+  animation: grid-drift 60s linear infinite;
+}
+
+.canvas-neural-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.8;
+}
+
+/* Main Dashboard Board */
+.devdna-board {
+  position: relative;
+  width: 1200px;
+  height: 880px;
+  z-index: 5;
+  transform-origin: center center;
+}
+
+/* Connections SVG Layer */
+.connections-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.connection-line {
+  fill: none;
+  stroke: rgba(0, 0, 0, 0.06);
+  stroke-width: 1.5;
+  transition: stroke 0.5s ease, stroke-width 0.5s ease;
+}
+
+.connection-line.active {
+  stroke: url(#line-gradient);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 3px rgba(37, 99, 235, 0.3));
+}
+
+.pulse-node {
+  fill: var(--neon-blue);
+  filter: drop-shadow(0 0 6px var(--neon-blue));
+}
+
+/* AI Core (Center Orb) */
+.ai-core-wrapper {
+  position: absolute;
+  left: 600px;
+  top: 400px;
+  width: 280px;
+  height: 280px;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.ai-core-orb {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(248, 250, 252, 0.9) 70%);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.06),
+    0 0 20px rgba(37, 99, 235, 0.02),
+    inset 0 0 20px rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 15px;
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ai-core-orb:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.1),
+    0 0 30px rgba(37, 99, 235, 0.1),
+    inset 0 0 20px rgba(255, 255, 255, 0.9);
+  transform: scale(1.03);
+}
+
+.ai-core-orb.connected {
+  border-color: var(--neon-blue);
+  box-shadow: 
+    0 15px 40px rgba(37, 99, 235, 0.15),
+    0 0 40px rgba(124, 58, 237, 0.1),
+    inset 0 0 30px rgba(255, 255, 255, 0.95);
+  animation: core-pulse-active 2s infinite ease-in-out;
+}
+
+.ai-core-orb.analyzing {
+  border-color: var(--neon-purple);
+  box-shadow: 
+    0 20px 50px rgba(124, 58, 237, 0.25),
+    0 0 50px rgba(37, 99, 235, 0.15),
+    inset 0 0 40px rgba(255, 255, 255, 0.95);
+  animation: core-pulse-analyzing 0.8s infinite ease-in-out;
+}
+
+.ai-core-emoji {
+  font-size: 2.2rem;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+}
+
+.ai-core-orb.analyzing .ai-core-emoji {
+  animation: core-spin 1.5s linear infinite;
+}
+
+.ai-core-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.ai-core-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  max-width: 140px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* Outer Hexagons for AI Core */
+.ai-core-hexagon-svg {
+  position: absolute;
+  width: 224px;
+  height: 224px;
+  pointer-events: none;
+  animation: spin-clockwise 25s linear infinite;
+}
+
+.ai-core-hexagon-svg polygon {
+  stroke: rgba(37, 99, 235, 0.2);
+}
+
+.ai-core-orb.analyzing ~ .ai-core-hexagon-svg {
+  animation: spin-clockwise 5s linear infinite;
+}
+
+.ai-core-outer-hexagon-svg {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+  animation: spin-counter-clockwise 35s linear infinite;
+}
+
+.ai-core-outer-hexagon-svg polygon {
+  stroke: rgba(124, 58, 237, 0.15);
+}
+
+.ai-core-orb.analyzing ~ .ai-core-outer-hexagon-svg {
+  animation: spin-counter-clockwise 7s linear infinite;
+}
+
+/* Hexagonal Floating Cards */
+.hex-card {
+  position: absolute;
+  width: 280px;
+  height: 224px;
+  padding: 1.5px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(168, 85, 247, 0.25));
+  clip-path: polygon(50% 0%, 100% 15%, 100% 85%, 50% 100%, 0% 85%, 0% 15%);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.03));
+  z-index: 5;
+}
+
+/* Floating Animations with Offset Delays */
+.float-node-1 { animation: float-1 8s ease-in-out infinite; }
+.float-node-2 { animation: float-2 7s ease-in-out infinite 1s; }
+.float-node-3 { animation: float-3 9s ease-in-out infinite 2s; }
+.float-node-4 { animation: float-4 8.5s ease-in-out infinite 0.5s; }
+.float-node-5 { animation: float-5 7.5s ease-in-out infinite 1.5s; }
+.float-node-6 { animation: float-6 9.5s ease-in-out infinite 2.5s; }
+
+.hex-card:hover {
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  transform: translateY(-8px) scale(1.03) !important;
+  filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.08));
+  z-index: 8;
+}
+
+.hex-card.connected-pulse {
+  background: linear-gradient(135deg, var(--neon-blue), rgba(37, 99, 235, 0.1));
+  animation: card-pulse-blue 2.5s infinite alternate;
+}
+
+.hex-card-inner {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  clip-path: polygon(50% 0%, 100% 15%, 100% 85%, 50% 100%, 0% 85%, 0% 15%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Card Content Styles */
+.card-icon {
+  font-size: 1.7rem;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.05));
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.card-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.card-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-not-connected {
+  color: #94a3b8; /* Slate 400 */
+}
+
+.status-connected {
+  color: var(--neon-blue);
+  font-weight: 700;
+}
+
+.status-scanning {
+  color: var(--neon-purple);
+  animation: blink 1s infinite alternate;
+}
+
+/* Inputs & Interactive Components inside Cards */
+.card-input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 160px;
+  margin-bottom: 4px;
+}
+
+.card-input {
+  width: 100%;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  color: #0f172a;
+  font-size: 0.78rem;
+  padding: 4px 8px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.card-input:focus {
+  border-color: var(--neon-blue);
+  background: #fff;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.15);
+}
+
+.card-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: var(--font-body);
+}
+
+.card-btn:hover {
+  background: var(--neon-blue);
+  color: #fff;
+  border-color: var(--neon-blue);
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.2);
+}
+
+/* Connected Repo Tags (GitHub node) */
+.repo-tags {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+  max-width: 170px;
+}
+
+.tag {
+  background: rgba(37, 99, 235, 0.06);
+  border: 0.5px solid rgba(37, 99, 235, 0.18);
+  color: var(--neon-blue);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Resume Node Upload State */
+.resume-upload-zone {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* LeetCode stats breakdown */
+.leetcode-stats {
+  display: flex;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.stat-easy { color: #0f9d58; }
+.stat-medium { color: #f4b400; }
+.stat-hard { color: #db4437; }
+
+.leetcode-rating {
+  font-size: 0.7rem;
+  color: var(--neon-purple);
+  margin-top: 4px;
+  font-weight: 700;
+}
+
+/* Interests Node Chips Grid */
+.interests-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  width: 100%;
+  max-width: 210px;
+  margin-top: 4px;
+}
+
+.interest-chip {
+  background: #f1f5f9;
+  border: 0.5px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 4px 2px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.3s;
+}
+
+.interest-chip:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.interest-chip.selected {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.1);
+}
+
+/* CGPA Slider Component */
+.cgpa-slider-container {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 2px;
+}
+
+.cgpa-slider-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cgpa-center-val {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.cgpa-number {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cgpa-max {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: -2px;
+}
+
+/* Bottom Actions & Controls */
+.bottom-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  z-index: 12;
+  text-align: center;
+}
+
+.progress-text-container {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-text {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--neon-blue);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+
+.progress-text.completed {
+  color: #0f9d58;
+}
+
+.analyze-btn {
+  position: relative;
+  background: linear-gradient(90deg, #2563eb 0%, #7c3aed 100%);
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 14px 38px;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25), 0 4px 15px rgba(124, 58, 237, 0.15);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.analyze-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35), 0 6px 20px rgba(124, 58, 237, 0.2);
+}
+
+.analyze-btn:active {
+  transform: scale(0.98);
+}
+
+.analyze-btn.disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.analyze-btn-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.analyze-btn:hover .analyze-btn-glow {
+  opacity: 1;
+}
+
+/* DevDNA Report Modal Overlay */
+.report-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(241, 245, 249, 0.8);
+  backdrop-filter: blur(25px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.report-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.report-modal {
+  width: 90%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.08),
+    inset 0 0 30px rgba(255, 255, 255, 0.8);
+  transform: scale(0.9);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: center;
+}
+
+.report-overlay.open .report-modal {
+  transform: scale(1);
+}
+
+.report-header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  color: var(--neon-blue);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  font-family: var(--font-display);
+}
+
+.report-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.report-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  max-width: 440px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.report-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 35px;
+}
+
+.metric-card {
+  background: #f8fafc;
+  border: 1px solid #edf2f7;
+  border-radius: 16px;
+  padding: 16px 10px;
+}
+
+.metric-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.metric-value.color-blue {
+  color: var(--neon-blue);
+}
+
+.metric-value.color-purple {
+  color: var(--neon-purple);
+}
+
+.report-summary-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid #edf2f7;
+  padding-top: 24px;
+  margin-bottom: 30px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.report-download-btn {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  outline: none;
+  color: #334155;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.report-download-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.report-download-btn--pdf {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+
+.report-download-btn--pdf:hover {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e40af;
+}
+
+.report-close-btn {
+  background: #0f172a;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 12px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.report-close-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(15, 23, 42, 0.2);
+}
+
+/* Animations Keyframes */
+@keyframes aurora-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 10%) scale(1.1); }
+  100% { transform: translate(-5%, -5%) scale(0.9); }
+}
+
+@keyframes grid-drift {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
+@keyframes spin-clockwise {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes spin-counter-clockwise {
+  from { transform: translate(-50%, -50%) rotate(360deg); }
+  to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes core-pulse-active {
+  0%, 100% { box-shadow: 0 15px 40px rgba(37, 99, 235, 0.1), inset 0 0 20px rgba(255, 255, 255, 0.9); }
+  50% { box-shadow: 0 15px 50px rgba(37, 99, 235, 0.2), inset 0 0 35px rgba(255, 255, 255, 0.95); }
+}
+
+@keyframes core-pulse-analyzing {
+  0%, 100% { box-shadow: 0 20px 50px rgba(124, 58, 237, 0.2), inset 0 0 30px rgba(255, 255, 255, 0.9); transform: scale(1.02); }
+  50% { box-shadow: 0 20px 70px rgba(124, 58, 237, 0.35), inset 0 0 45px rgba(255, 255, 255, 0.95); transform: scale(0.98); }
+}
+
+@keyframes core-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+@keyframes card-pulse-blue {
+  from { box-shadow: 0 5px 15px rgba(37, 99, 235, 0.02); }
+  to { box-shadow: 0 8px 25px rgba(37, 99, 235, 0.15); border-color: rgba(37, 99, 235, 0.4); }
+}
+
+/* Floating Card Keyframes for Organic Float Offsets */
+@keyframes float-1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float-2 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px) translateX(4px); }
+}
+@keyframes float-3 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px) translateX(-3px); }
+}
+@keyframes float-4 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px) translateX(-4px); }
+}
+@keyframes float-5 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-11px) translateX(3px); }
+}
+@keyframes float-6 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* SVG Line Pulse Animation */
+.pulse-trail {
+  stroke-dasharray: 12 120;
+  stroke-dashoffset: 0;
+  animation: stroke-pulse 2s linear infinite;
+}
+
+@keyframes stroke-pulse {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+.particle {
+  position: absolute;
+  background: rgba(37, 99, 235, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float-up linear infinite;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) scale(0.5);
+    opacity: 0;
+  }
+}
+

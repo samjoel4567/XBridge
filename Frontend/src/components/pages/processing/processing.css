@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Redesigned AI Processing Page Stylesheet (Vanilla CSS)
+   ========================================================================== */
+
+/* Keyframe Animations */
+@keyframes procFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes procLogoFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes procPulseNode {
+  0% { transform: scale(1); box-shadow: 0 4px 12px rgba(91, 91, 214, 0.05); }
+  50% { transform: scale(1.03); box-shadow: 0 8px 20px rgba(91, 91, 214, 0.15), 0 0 0 4px rgba(91, 91, 214, 0.05); }
+  100% { transform: scale(1); box-shadow: 0 4px 12px rgba(91, 91, 214, 0.05); }
+}
+
+@keyframes procPulseNodeAccent {
+  0% { transform: scale(1); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.05); }
+  50% { transform: scale(1.03); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.15), 0 0 0 4px rgba(139, 92, 246, 0.05); }
+  100% { transform: scale(1); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.05); }
+}
+
+@keyframes lineDashMove {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes slowBgGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Page Layout Wrapper */
+.proc-page-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr; /* 55/45 split layout */
+  min-height: 100vh;
+  width: 100vw;
+  background-color: var(--bg-color);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Background mesh */
+.proc-bg-mesh {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(91, 91, 214, 0.02) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.03) 0%, transparent 60%);
+  animation: slowBgGradient 15s ease infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   LEFT PANEL: Loading status & task lists (60%)
+   ========================================================================== */
+.proc-left-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px 40px 100px;
+  position: relative;
+  z-index: 5;
+  text-align: left;
+}
+
+/* Logo */
+.proc-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-color);
+  letter-spacing: -0.5px;
+  margin-bottom: 24px;
+  animation: procLogoFloat 4s ease-in-out infinite;
+  align-self: flex-start;
+}
+
+.proc-logo-icon {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Heading & description */
+.proc-left-panel h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  color: var(--text-color);
+  margin-bottom: 12px;
+  animation: procFadeIn 0.6s ease forwards;
+}
+
+.proc-left-panel p.proc-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 520px;
+  animation: procFadeIn 0.7s ease forwards;
+}
+
+/* Progress bar section */
+.proc-progress-wrapper {
+  margin-bottom: 36px;
+  max-width: 500px;
+  animation: procFadeIn 0.8s ease forwards;
+}
+
+.proc-progress-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.proc-progress-bar-track {
+  background-color: var(--border-color);
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.proc-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 999px;
+  transition: width 0.3s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+/* AI Tasks Lists */
+.proc-tasks-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  animation: procFadeIn 0.9s ease forwards;
+}
+
+.proc-task-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  opacity: 0.3;
+  transition: all 0.35s ease;
+}
+
+.proc-task-step.active {
+  opacity: 1;
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+.proc-task-step.completed {
+  opacity: 0.9;
+  color: var(--success-color);
+  font-weight: 600;
+}
+
+.proc-task-icon-box {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  flex-shrink: 0;
+  background-color: #FFFFFF;
+  transition: all 0.3s ease;
+}
+
+.proc-task-step.active .proc-task-icon-box {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.proc-task-step.completed .proc-task-icon-box {
+  border-color: var(--success-color);
+  background-color: var(--success-color);
+  color: #FFFFFF;
+}
+
+.proc-task-dot-active {
+  width: 5px;
+  height: 5px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+  animation: pulseGlow 1s infinite alternate;
+}
+
+/* Footer note */
+.proc-footer-engine {
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+  margin-top: auto;
+  padding-top: 40px;
+  animation: procFadeIn 1s ease forwards;
+}
+
+/* ==========================================================================
+   RIGHT PANEL: Network Graph & Insights (40%)
+   ========================================================================== */
+.proc-right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 80px 40px 40px;
+  background-color: #FAFBFD;
+  border-left: 1px solid var(--border-color);
+  position: relative;
+  z-index: 5;
+}
+
+/* Visual Container for Graph & Panel */
+.proc-visuals-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  max-width: 400px;
+  animation: procFadeIn 0.8s ease forwards;
+}
+
+/* Network Graph Box */
+.proc-graph-box {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-md);
+  position: relative;
+}
+
+.proc-graph-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+/* Vertical Network Nodes */
+.network-vertical-nodes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+/* Connection line drawing behind nodes */
+.network-connection-svg {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  width: 2px;
+  height: calc(100% - 30px);
+  z-index: 1;
+}
+
+.network-svg-line {
+  stroke: var(--border-color);
+  stroke-width: 2px;
+  stroke-dasharray: 4, 4;
+}
+
+.network-svg-line-active {
+  stroke: var(--primary-color);
+  stroke-width: 2px;
+  stroke-dasharray: 4, 4;
+  animation: lineDashMove 0.8s linear infinite;
+  transition: stroke-dashoffset 0.3s ease;
+}
+
+/* Node cards */
+.network-node-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-color);
+  z-index: 5;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.network-node-card.active {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  animation: procPulseNode 2s infinite alternate;
+}
+
+.network-node-card.completed {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  animation: procPulseNodeAccent 2.5s infinite alternate;
+}
+
+.network-node-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-secondary);
+}
+
+.network-node-card.active .network-node-dot {
+  background-color: var(--primary-color);
+}
+
+.network-node-card.completed .network-node-dot {
+  background-color: var(--accent-color);
+}
+
+/* ==========================================================================
+   AI Insight panel
+   ========================================================================== */
+.proc-insight-panel-card {
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+  text-align: left;
+  border-left: 4px solid var(--accent-color);
+  transition: all 0.3s ease;
+}
+
+.proc-insight-header {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-color);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.proc-insight-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.proc-insight-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: procFadeIn 0.4s ease forwards;
+}
+
+.proc-insight-row-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.proc-insight-row-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+/* Custom styling for values */
+.proc-insight-row-value.detected-skills {
+  color: var(--primary-color);
+}
+
+.proc-insight-row-value.readiness-score {
+  color: var(--success-color);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+/* ==========================================================================
+   Responsive rules
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .proc-page-container {
+    grid-template-columns: 1fr; /* Stack vertically */
+    overflow-y: auto;
+  }
+  
+  .proc-left-panel {
+    padding: 60px 40px;
+  }
+  
+  .proc-right-panel {
+    padding: 40px;
+    border-left: none;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .proc-visuals-container {
+    max-width: 100%;
+  }
+}
